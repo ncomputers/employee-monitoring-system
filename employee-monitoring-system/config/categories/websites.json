@@ -1,0 +1,86 @@
+{
+  "categories": [
+    {
+      "name": "Work Related",
+      "websites": [
+        "*.company.com",
+        "*.office.com",
+        "*.microsoft.com",
+        "*.google.com",
+        "*.slack.com",
+        "*.teams.microsoft.com",
+        "*.github.com",
+        "*.stackoverflow.com",
+        "*.linkedin.com"
+      ]
+    },
+    {
+      "name": "Social Media",
+      "websites": [
+        "*.facebook.com",
+        "*.twitter.com",
+        "*.instagram.com",
+        "*.linkedin.com",
+        "*.tiktok.com",
+        "*.snapchat.com",
+        "*.pinterest.com"
+      ]
+    },
+    {
+      "name": "Entertainment",
+      "websites": [
+        "*.youtube.com",
+        "*.netflix.com",
+        "*.hulu.com",
+        "*.disney.com",
+        "*.twitch.tv",
+        "*.reddit.com",
+        "*.imgur.com"
+      ]
+    },
+    {
+      "name": "News",
+      "websites": [
+        "*.cnn.com",
+        "*.bbc.com",
+        "*.reuters.com",
+        "*.nytimes.com",
+        "*.washingtonpost.com",
+        "*.theguardian.com"
+      ]
+    },
+    {
+      "name": "Shopping",
+      "websites": [
+        "*.amazon.com",
+        "*.ebay.com",
+        "*.walmart.com",
+        "*.target.com",
+        "*.bestbuy.com",
+        "*.apple.com"
+      ]
+    },
+    {
+      "name": "Gaming",
+      "websites": [
+        "*.steam.com",
+        "*.epicgames.com",
+        "*.xbox.com",
+        "*.playstation.com",
+        "*.nintendo.com",
+        "*.twitch.tv"
+      ]
+    },
+    {
+      "name": "Educational",
+      "websites": [
+        "*.coursera.org",
+        "*.udemy.com",
+        "*.khanacademy.org",
+        "*.edx.org",
+        "*.w3schools.com",
+        "*.freecodecamp.org"
+      ]
+    }
+  ]
+}

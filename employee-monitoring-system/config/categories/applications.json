@@ -1,0 +1,95 @@
+{
+  "categories": [
+    {
+      "name": "Productivity",
+      "applications": [
+        "microsoft word",
+        "microsoft excel",
+        "microsoft powerpoint",
+        "microsoft outlook",
+        "microsoft teams",
+        "slack",
+        "notepad",
+        "wordpad",
+        "vscode",
+        "visual studio",
+        "intellij idea",
+        "eclipse"
+      ]
+    },
+    {
+      "name": "Web Browsers",
+      "applications": [
+        "chrome",
+        "firefox",
+        "microsoft edge",
+        "internet explorer",
+        "safari",
+        "opera"
+      ]
+    },
+    {
+      "name": "Communication",
+      "applications": [
+        "skype",
+        "zoom",
+        "teams",
+        "slack",
+        "discord",
+        "whatsapp",
+        "telegram"
+      ]
+    },
+    {
+      "name": "Development",
+      "applications": [
+        "vscode",
+        "visual studio",
+        "intellij idea",
+        "eclipse",
+        "sublime text",
+        "atom",
+        "notepad++",
+        "git",
+        "docker",
+        "postman"
+      ]
+    },
+    {
+      "name": "Design",
+      "applications": [
+        "photoshop",
+        "illustrator",
+        "figma",
+        "sketch",
+        "canva",
+        "gimp",
+        "paint.net"
+      ]
+    },
+    {
+      "name": "Entertainment",
+      "applications": [
+        "spotify",
+        "youtube",
+        "netflix",
+        "steam",
+        "epic games",
+        "twitch",
+        "discord"
+      ]
+    },
+    {
+      "name": "System",
+      "applications": [
+        "task manager",
+        "control panel",
+        "settings",
+        "file explorer",
+        "command prompt",
+        "powershell",
+        "registry editor"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "Default Policy",
+  "description": "Default monitoring policy for all agents",
+  "is_active": true,
+  "track_applications": true,
+  "track_websites": true,
+  "track_keystrokes": false,
+  "track_screenshots": false,
+  "track_file_access": false,
+  "allowed_applications": [
+    "chrome",
+    "firefox",
+    "edge",
+    "notepad",
+    "word",
+    "excel",
+    "powerpoint",
+    "outlook",
+    "teams",
+    "slack"
+  ],
+  "blocked_applications": [
+    "tor",
+    "vpn",
+    "gaming",
+    "social_media"
+  ],
+  "allowed_websites": [
+    "*.company.com",
+    "*.google.com",
+    "*.microsoft.com",
+    "*.office.com"
+  ],
+  "blocked_websites": [
+    "*.facebook.com",
+    "*.twitter.com",
+    "*.instagram.com",
+    "*.youtube.com",
+    "*.gaming.com"
+  ],
+  "work_hours_start": "09:00",
+  "work_hours_end": "17:00",
+  "work_days": [1, 2, 3, 4, 5]
+}

@@ -1,0 +1,52 @@
+{
+  "name": "Strict Policy",
+  "description": "Strict monitoring policy with all features enabled",
+  "is_active": true,
+  "track_applications": true,
+  "track_websites": true,
+  "track_keystrokes": true,
+  "track_screenshots": true,
+  "track_file_access": true,
+  "allowed_applications": [
+    "chrome",
+    "firefox",
+    "edge",
+    "notepad",
+    "word",
+    "excel",
+    "powerpoint",
+    "outlook",
+    "teams",
+    "slack",
+    "vscode",
+    "visualstudio"
+  ],
+  "blocked_applications": [
+    "tor",
+    "vpn",
+    "gaming",
+    "social_media",
+    "entertainment",
+    "streaming"
+  ],
+  "allowed_websites": [
+    "*.company.com",
+    "*.google.com",
+    "*.microsoft.com",
+    "*.office.com",
+    "*.github.com",
+    "*.stackoverflow.com"
+  ],
+  "blocked_websites": [
+    "*.facebook.com",
+    "*.twitter.com",
+    "*.instagram.com",
+    "*.youtube.com",
+    "*.gaming.com",
+    "*.entertainment.com",
+    "*.streaming.com"
+  ],
+  "work_hours_start": "08:00",
+  "work_hours_end": "18:00",
+  "work_days": [1, 2, 3, 4, 5]
+}
