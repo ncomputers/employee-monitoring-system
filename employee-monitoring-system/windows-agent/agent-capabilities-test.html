@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Capabilities & Data Test</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .capability-card {
+            transition: transform 0.2s;
+        }
+        .capability-card:hover {
+            transform: translateY(-2px);
+        }
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+        .status-active { background-color: #28a745; }
+        .status-inactive { background-color: #dc3545; }
+        .status-unknown { background-color: #ffc107; }
+        .data-preview {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .real-time-data {
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196f3;
+        }
+        .system-info {
+            background-color: #f3e5f5;
+            border-left: 4px solid #9c27b0;
+        }
+        .monitoring-data {
+            background-color: #e8f5e8;
+            border-left: 4px solid #4caf50;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">
+                    <i class="fas fa-shield-alt me-2"></i>
+                    Agent Capabilities & Data Test
+                </a>
+            </div>
+        </nav>
+
+        <div class="row">
+            <!-- Agent Status Panel -->
+            <div class="col-md-4">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5><i class="fas fa-desktop me-2"></i>Agent Status</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="agent-status">
+                            <div class="text-center">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <p class="mt-2">Loading agent status...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Capabilities Panel -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5><i class="fas fa-cogs me-2"></i>Agent Capabilities</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="capabilities-list">
+                            <div class="text-center">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <p class="mt-2">Loading capabilities...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-8">
+                <!-- Real-time Data Panel -->
+                <div class="card mb-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5><i class="fas fa-chart-line me-2"></i>Real-time Monitoring Data</h5>
+                        <button class="btn btn-sm btn-primary" onclick="refreshData()">
+                            <i class="fas fa-sync-alt me-1"></i>Refresh
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div id="real-time-data">
+                            <div class="text-center">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <p class="mt-2">Loading real-time data...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Information Panel -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5><i class="fas fa-info-circle me-2"></i>System Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="system-info">
+                            <div class="text-center">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <p class="mt-2">Loading system information...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monitoring Data History -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5><i class="fas fa-history me-2"></i>Recent Monitoring Data</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="monitoring-history">
+                            <div class="text-center">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <p class="mt-2">Loading monitoring history...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Capabilities Details Modal -->
+        <div class="modal fade" id="capabilityModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="capabilityModalTitle">Capability Details</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="capabilityDetails"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        class AgentCapabilitiesTest {
+            constructor() {
+                this.apiBaseUrl = 'http://localhost:8000';
+                this.currentAgent = null;
+                this.refreshInterval = null;
+                this.init();
+            }
+
+            async init() {
+                await this.loadAgentStatus();
+                await this.loadCapabilities();
+                await this.loadRealTimeData();
+                await this.loadSystemInfo();
+                await this.loadMonitoringHistory();
+                
+                // Set up auto-refresh every 30 seconds
+                this.refreshInterval = setInterval(() => {
+                    this.loadRealTimeData();
+                }, 30000);
+            }
+
+            async loadAgentStatus() {
+                try {
+                    const response = await fetch(`${this.apiBaseUrl}/api/agents/`);
+                    const agents = await response.json();
+                    
+                    // Find our agent (DESKTOP-571FLIK)
+                    this.currentAgent = agents.find(agent => 
+                        agent.computer_name === 'DESKTOP-571FLIK' || 
+                        agent.name === 'DESKTOP-571FLIK'
+                    );
+
+                    if (this.currentAgent) {
+                        const statusHtml = `
+                            <div class="d-flex align-items-center mb-3">
+                                <span class="status-indicator ${this.currentAgent.is_active ? 'status-active' : 'status-inactive'}"></span>
+                                <strong>${this.currentAgent.name}</strong>
+                                <span class="badge ${this.currentAgent.is_active ? 'bg-success' : 'bg-danger'} ms-2">
+                                    ${this.currentAgent.is_active ? 'Online' : 'Offline'}
+                                </span>
+                            </div>
+                            <div class="row">
+                                <div class="col-6">
+                                    <small class="text-muted">Computer Name:</small><br>
+                                    <strong>${this.currentAgent.computer_name}</strong>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted">Agent ID:</small><br>
+                                    <code>${this.currentAgent.agent_id}</code>
+                                </div>
+                            </div>
+                            <div class="row mt-2">
+                                <div class="col-6">
+                                    <small class="text-muted">IP Address:</small><br>
+                                    <strong>${this.currentAgent.ip_address || 'Unknown'}</strong>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted">OS Version:</small><br>
+                                    <strong>${this.currentAgent.os_version || 'Unknown'}</strong>
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <small class="text-muted">Last Heartbeat:</small><br>
+                                <strong>${this.currentAgent.last_heartbeat ? 
+                                    new Date(this.currentAgent.last_heartbeat).toLocaleString() : 'Never'}</strong>
+                            </div>
+                        `;
+                        document.getElementById('agent-status').innerHTML = statusHtml;
+                    } else {
+                        document.getElementById('agent-status').innerHTML = `
+                            <div class="alert alert-warning">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                No agent found. Make sure the agent is running and registered.
+                            </div>
+                        `;
+                    }
+                } catch (error) {
+                    document.getElementById('agent-status').innerHTML = `
+                        <div class="alert alert-danger">
+                            <i class="fas fa-times-circle me-2"></i>
+                            Error loading agent status: ${error.message}
+                        </div>
+                    `;
+                }
+            }
+
+            async loadCapabilities() {
+                const capabilities = [
+                    {
+                        name: 'Application Monitoring',
+                        id: 'track_applications',
+                        description: 'Monitor running applications and their usage',
+                        icon: 'fas fa-window-maximize',
+                        color: 'primary',
+                        details: {
+                            'What it tracks': [
+                                'Running application names',
+                                'Application window titles',
+                                'Process IDs',
+                                'Application usage time',
+                                'Application focus events'
+                            ],
+                            'Data collected': [
+                                'Process name and path',
+                                'Window title and state',
+                                'CPU and memory usage',
+                                'Start and end times',
+                                'User interaction events'
+                            ],
+                            'Privacy considerations': [
+                                'Only tracks application names, not content',
+                                'No keystroke logging',
+                                'No screen content capture',
+                                'Respects user privacy settings'
+                            ]
+                        }
+                    },
+                    {
+                        name: 'Website Monitoring',
+                        id: 'track_websites',
+                        description: 'Monitor visited websites and browsing activity',
+                        icon: 'fas fa-globe',
+                        color: 'info',
+                        details: {
+                            'What it tracks': [
+                                'Visited website URLs',
+                                'Website titles',
+                                'Time spent on each site',
+                                'Browser type and version',
+                                'Page load times'
+                            ],
+                            'Data collected': [
+                                'Domain names and URLs',
+                                'Page titles',
+                                'Visit duration',
+                                'Browser information',
+                                'Referrer information'
+                            ],
+                            'Privacy considerations': [
+                                'Only tracks domain names, not page content',
+                                'No form data collection',
+                                'No password or personal data capture',
+                                'Respects incognito/private browsing'
+                            ]
+                        }
+                    },
+                    {
+                        name: 'Keystroke Monitoring',
+                        id: 'track_keystrokes',
+                        description: 'Monitor keyboard input and typing patterns',
+                        icon: 'fas fa-keyboard',
+                        color: 'warning',
+                        details: {
+                            'What it tracks': [
+                                'Keystroke patterns',
+                                'Typing speed and rhythm',
+                                'Key combinations',
+                                'Text input in applications',
+                                'Keyboard shortcuts used'
+                            ],
+                            'Data collected': [
+                                'Key press events',
+                                'Key release events',
+                                'Modifier key combinations',
+                                'Typing speed metrics',
+                                'Application context'
+                            ],
+                            'Privacy considerations': [
+                                'Highly sensitive data',
+                                'May capture passwords and personal information',
+                                'Requires explicit user consent',
+                                'Should be used only in high-security environments'
+                            ]
+                        }
+                    },
+                    {
+                        name: 'Screenshot Monitoring',
+                        id: 'track_screenshots',
+                        description: 'Capture periodic screenshots of user activity',
+                        icon: 'fas fa-camera',
+                        color: 'danger',
+                        details: {
+                            'What it tracks': [
+                                'Periodic screen captures',
+                                'Screen content at specific times',
+                                'Application windows visible',
+                                'Desktop activity',
+                                'User interface interactions'
+                            ],
+                            'Data collected': [
+                                'Screenshot images',
+                                'Capture timestamps',
+                                'Screen resolution',
+                                'Active window information',
+                                'User activity context'
+                            ],
+                            'Privacy considerations': [
+                                'Extremely sensitive data',
+                                'Captures all visible content',
+                                'May include personal information',
+                                'Requires strict privacy controls',
+                                'Should be used only with explicit consent'
+                            ]
+                        }
+                    },
+                    {
+                        name: 'File Access Monitoring',
+                        id: 'track_file_access',
+                        description: 'Monitor file system access and file operations',
+                        icon: 'fas fa-file',
+                        color: 'secondary',
+                        details: {
+                            'What it tracks': [
+                                'File open/close events',
+                                'File creation and deletion',
+                                'File modification times',
+                                'Directory access patterns',
+                                'File sharing activities'
+                            ],
+                            'Data collected': [
+                                'File paths and names',
+                                'File operation types',
+                                'File sizes and timestamps',
+                                'Directory structures',
+                                'Access permissions'
+                            ],
+                            'Privacy considerations': [
+                                'May capture sensitive file names',
+                                'Tracks personal document access',
+                                'Requires careful filtering',
+                                'Should exclude personal directories',
+                                'Respects user privacy settings'
+                            ]
+                        }
+                    }
+                ];
+
+                let capabilitiesHtml = '';
+                capabilities.forEach(capability => {
+                    const isEnabled = this.currentAgent && 
+                        this.currentAgent.capabilities && 
+                        this.currentAgent.capabilities[capability.id];
+                    
+                    capabilitiesHtml += `
+                        <div class="card capability-card mb-3" onclick="showCapabilityDetails('${capability.id}')">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <i class="${capability.icon} text-${capability.color} me-3" style="font-size: 1.5rem;"></i>
+                                    <div class="flex-grow-1">
+                                        <h6 class="card-title mb-1">${capability.name}</h6>
+                                        <p class="card-text text-muted small mb-2">${capability.description}</p>
+                                        <div class="d-flex align-items-center">
+                                            <span class="status-indicator ${isEnabled ? 'status-active' : 'status-inactive'}"></span>
+                                            <span class="small">${isEnabled ? 'Enabled' : 'Disabled'}</span>
+                                            <span class="badge bg-${capability.color} ms-2">${capability.id}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                document.getElementById('capabilities-list').innerHTML = capabilitiesHtml;
+            }
+
+            async loadRealTimeData() {
+                try {
+                    if (!this.currentAgent) {
+                        document.getElementById('real-time-data').innerHTML = `
+                            <div class="alert alert-warning">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                No agent available to show real-time data.
+                            </div>
+                        `;
+                        return;
+                    }
+
+                    // Get recent monitoring data
+                    const response = await fetch(`${this.apiBaseUrl}/api/monitoring/data/${this.currentAgent.id}?hours=1`);
+                    const data = await response.json();
+
+                    if (data && data.length > 0) {
+                        const latestData = data[0];
+                        const dataHtml = `
+                            <div class="real-time-data p-3">
+                                <h6><i class="fas fa-clock me-2"></i>Latest Data (${new Date(latestData.timestamp).toLocaleString()})</h6>
+                                <div class="data-preview">
+                                    <pre>${JSON.stringify(latestData, null, 2)}</pre>
+                                </div>
+                            </div>
+                        `;
+                        document.getElementById('real-time-data').innerHTML = dataHtml;
+                    } else {
+                        document.getElementById('real-time-data').innerHTML = `
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle me-2"></i>
+                                No recent monitoring data available. The agent may be starting up or not sending data yet.
+                            </div>
+                        `;
+                    }
+                } catch (error) {
+                    document.getElementById('real-time-data').innerHTML = `
+                        <div class="alert alert-danger">
+                            <i class="fas fa-times-circle me-2"></i>
+                            Error loading real-time data: ${error.message}
+                        </div>
+                    `;
+                }
+            }
+
+            async loadSystemInfo() {
+                try {
+                    if (!this.currentAgent) {
+                        document.getElementById('system-info').innerHTML = `
+                            <div class="alert alert-warning">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                No agent available to show system information.
+                            </div>
+                        `;
+                        return;
+                    }
+
+                    const systemInfo = {
+                        'Agent ID': this.currentAgent.agent_id,
+                        'Computer Name': this.currentAgent.computer_name,
+                        'IP Address': this.currentAgent.ip_address || 'Unknown',
+                        'OS Version': this.currentAgent.os_version || 'Unknown',
+                        'Agent Version': this.currentAgent.version || 'Unknown',
+                        'Status': this.currentAgent.is_active ? 'Online' : 'Offline',
+                        'Last Heartbeat': this.currentAgent.last_heartbeat ? 
+                            new Date(this.currentAgent.last_heartbeat).toLocaleString() : 'Never',
+                        'Created At': new Date(this.currentAgent.created_at).toLocaleString(),
+                        'Capabilities': this.currentAgent.capabilities ? 
+                            Object.keys(this.currentAgent.capabilities).filter(key => 
+                                this.currentAgent.capabilities[key]
+                            ).join(', ') : 'None configured'
+                    };
+
+                    const systemHtml = `
+                        <div class="system-info p-3">
+                            <h6><i class="fas fa-desktop me-2"></i>System Information</h6>
+                            <div class="row">
+                                ${Object.entries(systemInfo).map(([key, value]) => `
+                                    <div class="col-md-6 mb-2">
+                                        <strong>${key}:</strong><br>
+                                        <span class="text-muted">${value}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+
+                    document.getElementById('system-info').innerHTML = systemHtml;
+                } catch (error) {
+                    document.getElementById('system-info').innerHTML = `
+                        <div class="alert alert-danger">
+                            <i class="fas fa-times-circle me-2"></i>
+                            Error loading system information: ${error.message}
+                        </div>
+                    `;
+                }
+            }
+
+            async loadMonitoringHistory() {
+                try {
+                    if (!this.currentAgent) {
+                        document.getElementById('monitoring-history').innerHTML = `
+                            <div class="alert alert-warning">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                No agent available to show monitoring history.
+                            </div>
+                        `;
+                        return;
+                    }
+
+                    // Get monitoring data for the last 24 hours
+                    const response = await fetch(`${this.apiBaseUrl}/api/monitoring/data/${this.currentAgent.id}?hours=24`);
+                    const data = await response.json();
+
+                    if (data && data.length > 0) {
+                        const historyHtml = `
+                            <div class="monitoring-data p-3">
+                                <h6><i class="fas fa-history me-2"></i>Recent Monitoring Data (Last 24 Hours)</h6>
+                                <div class="table-responsive">
+                                    <table class="table table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th>Timestamp</th>
+                                                <th>Data Type</th>
+                                                <th>Summary</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            ${data.slice(0, 10).map(item => `
+                                                <tr>
+                                                    <td>${new Date(item.timestamp).toLocaleString()}</td>
+                                                    <td><span class="badge bg-primary">${item.data_type}</span></td>
+                                                    <td>${this.getDataSummary(item)}</td>
+                                                    <td>
+                                                        <button class="btn btn-sm btn-outline-primary" onclick="viewDataDetails('${item.id}')">
+                                                            <i class="fas fa-eye"></i>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            `).join('')}
+                                        </tbody>
+                                    </table>
+                                </div>
+                                ${data.length > 10 ? `<p class="text-muted small">Showing 10 of ${data.length} records</p>` : ''}
+                            </div>
+                        `;
+                        document.getElementById('monitoring-history').innerHTML = historyHtml;
+                    } else {
+                        document.getElementById('monitoring-history').innerHTML = `
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle me-2"></i>
+                                No monitoring data available for the last 24 hours.
+                            </div>
+                        `;
+                    }
+                } catch (error) {
+                    document.getElementById('monitoring-history').innerHTML = `
+                        <div class="alert alert-danger">
+                            <i class="fas fa-times-circle me-2"></i>
+                            Error loading monitoring history: ${error.message}
+                        </div>
+                    `;
+                }
+            }
+
+            getDataSummary(item) {
+                if (item.data_type === 'system_info' && item.data) {
+                    const data = item.data;
+                    if (data.RunningApplications && data.RunningApplications.length > 0) {
+                        return `${data.RunningApplications.length} applications running`;
+                    }
+                    return 'System information collected';
+                }
+                return 'Data collected';
+            }
+        }
+
+        // Global functions for modal interactions
+        function showCapabilityDetails(capabilityId) {
+            const capabilities = {
+                'track_applications': {
+                    name: 'Application Monitoring',
+                    description: 'Monitor running applications and their usage',
+                    details: {
+                        'What it tracks': [
+                            'Running application names',
+                            'Application window titles',
+                            'Process IDs',
+                            'Application usage time',
+                            'Application focus events'
+                        ],
+                        'Data collected': [
+                            'Process name and path',
+                            'Window title and state',
+                            'CPU and memory usage',
+                            'Start and end times',
+                            'User interaction events'
+                        ],
+                        'Privacy considerations': [
+                            'Only tracks application names, not content',
+                            'No keystroke logging',
+                            'No screen content capture',
+                            'Respects user privacy settings'
+                        ]
+                    }
+                },
+                'track_websites': {
+                    name: 'Website Monitoring',
+                    description: 'Monitor visited websites and browsing activity',
+                    details: {
+                        'What it tracks': [
+                            'Visited website URLs',
+                            'Website titles',
+                            'Time spent on each site',
+                            'Browser type and version',
+                            'Page load times'
+                        ],
+                        'Data collected': [
+                            'Domain names and URLs',
+                            'Page titles',
+                            'Visit duration',
+                            'Browser information',
+                            'Referrer information'
+                        ],
+                        'Privacy considerations': [
+                            'Only tracks domain names, not page content',
+                            'No form data collection',
+                            'No password or personal data capture',
+                            'Respects incognito/private browsing'
+                        ]
+                    }
+                },
+                'track_keystrokes': {
+                    name: 'Keystroke Monitoring',
+                    description: 'Monitor keyboard input and typing patterns',
+                    details: {
+                        'What it tracks': [
+                            'Keystroke patterns',
+                            'Typing speed and rhythm',
+                            'Key combinations',
+                            'Text input in applications',
+                            'Keyboard shortcuts used'
+                        ],
+                        'Data collected': [
+                            'Key press events',
+                            'Key release events',
+                            'Modifier key combinations',
+                            'Typing speed metrics',
+                            'Application context'
+                        ],
+                        'Privacy considerations': [
+                            'Highly sensitive data',
+                            'May capture passwords and personal information',
+                            'Requires explicit user consent',
+                            'Should be used only in high-security environments'
+                        ]
+                    }
+                },
+                'track_screenshots': {
+                    name: 'Screenshot Monitoring',
+                    description: 'Capture periodic screenshots of user activity',
+                    details: {
+                        'What it tracks': [
+                            'Periodic screen captures',
+                            'Screen content at specific times',
+                            'Application windows visible',
+                            'Desktop activity',
+                            'User interface interactions'
+                        ],
+                        'Data collected': [
+                            'Screenshot images',
+                            'Capture timestamps',
+                            'Screen resolution',
+                            'Active window information',
+                            'User activity context'
+                        ],
+                        'Privacy considerations': [
+                            'Extremely sensitive data',
+                            'Captures all visible content',
+                            'May include personal information',
+                            'Requires strict privacy controls',
+                            'Should be used only with explicit consent'
+                        ]
+                    }
+                },
+                'track_file_access': {
+                    name: 'File Access Monitoring',
+                    description: 'Monitor file system access and file operations',
+                    details: {
+                        'What it tracks': [
+                            'File open/close events',
+                            'File creation and deletion',
+                            'File modification times',
+                            'Directory access patterns',
+                            'File sharing activities'
+                        ],
+                        'Data collected': [
+                            'File paths and names',
+                            'File operation types',
+                            'File sizes and timestamps',
+                            'Directory structures',
+                            'Access permissions'
+                        ],
+                        'Privacy considerations': [
+                            'May capture sensitive file names',
+                            'Tracks personal document access',
+                            'Requires careful filtering',
+                            'Should exclude personal directories',
+                            'Respects user privacy settings'
+                        ]
+                    }
+                }
+            };
+
+            const capability = capabilities[capabilityId];
+            if (capability) {
+                document.getElementById('capabilityModalTitle').textContent = capability.name;
+                
+                let detailsHtml = `
+                    <h6>${capability.description}</h6>
+                    <hr>
+                `;
+                
+                Object.entries(capability.details).forEach(([section, items]) => {
+                    detailsHtml += `
+                        <h6 class="text-primary">${section}:</h6>
+                        <ul>
+                            ${items.map(item => `<li>${item}</li>`).join('')}
+                        </ul>
+                    `;
+                });
+                
+                document.getElementById('capabilityDetails').innerHTML = detailsHtml;
+                
+                const modal = new bootstrap.Modal(document.getElementById('capabilityModal'));
+                modal.show();
+            }
+        }
+
+        function viewDataDetails(dataId) {
+            alert('Data details view would open for ID: ' + dataId);
+        }
+
+        function refreshData() {
+            if (window.agentTest) {
+                window.agentTest.loadRealTimeData();
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            window.agentTest = new AgentCapabilitiesTest();
+        });
+    </script>
+</body>
+</html>

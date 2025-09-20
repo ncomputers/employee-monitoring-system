@@ -2,7 +2,7 @@
 class APIClient {
     constructor(baseURL = 'http://localhost:8000') {
         this.baseURL = baseURL;
-        this.token = localStorage.getItem('access_token');
+        // Authentication removed for development
     }
 
     async request(endpoint, options = {}) {
@@ -15,21 +15,10 @@ class APIClient {
             ...options
         };
 
-        if (this.token) {
-            config.headers.Authorization = `Bearer ${this.token}`;
-        }
-
         try {
             const response = await fetch(url, config);
             
             if (!response.ok) {
-                if (response.status === 401) {
-                    // Token expired or invalid
-                    this.token = null;
-                    localStorage.removeItem('access_token');
-                    window.location.href = '/login.html';
-                    return;
-                }
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
 
@@ -41,33 +30,11 @@ class APIClient {
         }
     }
 
-    // Authentication
-    async login(username, password) {
-        const formData = new FormData();
-        formData.append('username', username);
-        formData.append('password', password);
-
-        const response = await this.request('/api/auth/login', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
-            },
-            body: new URLSearchParams(formData)
-        });
-
-        this.token = response.access_token;
-        localStorage.setItem('access_token', this.token);
-        return response;
-    }
-
-    async logout() {
-        this.token = null;
-        localStorage.removeItem('access_token');
-    }
+    // Authentication removed for development
 
     // Agents
     async getAgents() {
-        return await this.request('/api/agents');
+        return await this.request('/api/agents/');
     }
 
     async getAgent(agentId) {
@@ -75,7 +42,7 @@ class APIClient {
     }
 
     async createAgent(agentData) {
-        return await this.request('/api/agents', {
+        return await this.request('/api/agents/', {
             method: 'POST',
             body: JSON.stringify(agentData)
         });
@@ -94,9 +61,16 @@ class APIClient {
         });
     }
 
+    async generateAgent(generationData) {
+        return await this.request('/api/agents/generate', {
+            method: 'POST',
+            body: JSON.stringify(generationData)
+        });
+    }
+
     // Policies
     async getPolicies() {
-        return await this.request('/api/policies');
+        return await this.request('/api/policies/');
     }
 
     async getPolicy(policyId) {
@@ -104,7 +78,7 @@ class APIClient {
     }
 
     async createPolicy(policyData) {
-        return await this.request('/api/policies', {
+        return await this.request('/api/policies/', {
             method: 'POST',
             body: JSON.stringify(policyData)
         });
@@ -137,7 +111,7 @@ class APIClient {
     }
 
     async createMonitoringData(data) {
-        return await this.request('/api/monitoring/data', {
+        return await this.request('/api/monitoring/data/', {
             method: 'POST',
             body: JSON.stringify(data)
         });

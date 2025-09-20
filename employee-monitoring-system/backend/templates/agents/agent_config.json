@@ -1,0 +1,21 @@
+{
+  "AgentConfiguration": {
+    "AgentId": "{{AGENT_ID}}",
+    "ServerUrl": "{{SERVER_URL}}",
+    "AgentName": "{{AGENT_NAME}}",
+    "HeartbeatInterval": {{HEARTBEAT_INTERVAL}},
+    "DataSyncInterval": {{DATA_SYNC_INTERVAL}},
+    "TrackApplications": {{TRACK_APPLICATIONS}},
+    "TrackWebsites": {{TRACK_WEBSITES}},
+    "TrackKeystrokes": {{TRACK_KEYSTROKES}},
+    "TrackScreenshots": {{TRACK_SCREENSHOTS}},
+    "TrackFileAccess": {{TRACK_FILE_ACCESS}},
+    "AllowedApplications": {{ALLOWED_APPLICATIONS}},
+    "BlockedApplications": {{BLOCKED_APPLICATIONS}},
+    "AllowedWebsites": {{ALLOWED_WEBSITES}},
+    "BlockedWebsites": {{BLOCKED_WEBSITES}},
+    "WorkHoursStart": "{{WORK_HOURS_START}}",
+    "WorkHoursEnd": "{{WORK_HOURS_END}}",
+    "WorkDays": [{{WORK_DAYS}}]
+  }
+}

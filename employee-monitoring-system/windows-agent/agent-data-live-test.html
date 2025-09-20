@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Agent Data Test</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .data-stream {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .timestamp {
+            color: #6c757d;
+            font-size: 10px;
+        }
+        .data-type {
+            color: #007bff;
+            font-weight: bold;
+        }
+        .status-online { color: #28a745; }
+        .status-offline { color: #dc3545; }
+        .auto-refresh {
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196f3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">
+                    <i class="fas fa-broadcast-tower me-2"></i>
+                    Live Agent Data Stream
+                </a>
+                <div class="navbar-nav ms-auto">
+                    <span class="navbar-text">
+                        <span id="connection-status" class="status-offline">
+                            <i class="fas fa-circle me-1"></i>Disconnected
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </nav>
+
+        <div class="row">
+            <!-- Control Panel -->
+            <div class="col-md-3">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5><i class="fas fa-cog me-2"></i>Controls</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">Refresh Interval (seconds)</label>
+                            <select class="form-select" id="refreshInterval">
+                                <option value="5">5 seconds</option>
+                                <option value="10">10 seconds</option>
+                                <option value="30" selected>30 seconds</option>
+                                <option value="60">60 seconds</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="autoRefresh" checked>
+                                <label class="form-check-label" for="autoRefresh">
+                                    Auto Refresh
+                                </label>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary w-100" onclick="refreshNow()">
+                            <i class="fas fa-sync-alt me-1"></i>Refresh Now
+                        </button>
+                        <button class="btn btn-secondary w-100 mt-2" onclick="clearData()">
+                            <i class="fas fa-trash me-1"></i>Clear Data
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Agent Info -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5><i class="fas fa-desktop me-2"></i>Agent Info</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="agent-info">
+                            <div class="text-center">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistics -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5><i class="fas fa-chart-bar me-2"></i>Statistics</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="statistics">
+                            <div class="row text-center">
+                                <div class="col-6">
+                                    <h4 class="text-primary" id="total-records">0</h4>
+                                    <small class="text-muted">Total Records</small>
+                                </div>
+                                <div class="col-6">
+                                    <h4 class="text-success" id="last-update">--</h4>
+                                    <small class="text-muted">Last Update</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Stream -->
+            <div class="col-md-9">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5><i class="fas fa-stream me-2"></i>Live Data Stream</h5>
+                        <div>
+                            <span class="badge bg-primary me-2" id="data-count">0 records</span>
+                            <span class="badge bg-success" id="last-refresh">Never</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="data-stream" class="data-stream">
+                            <div class="text-center text-muted">
+                                <i class="fas fa-info-circle me-2"></i>
+                                Waiting for data...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        class LiveAgentDataTest {
+            constructor() {
+                this.apiBaseUrl = 'http://localhost:8000';
+                this.currentAgent = null;
+                this.refreshInterval = null;
+                this.dataRecords = [];
+                this.isAutoRefresh = true;
+                this.refreshSeconds = 30;
+                this.init();
+            }
+
+            async init() {
+                await this.loadAgentInfo();
+                await this.loadData();
+                this.setupEventListeners();
+                this.startAutoRefresh();
+            }
+
+            setupEventListeners() {
+                document.getElementById('refreshInterval').addEventListener('change', (e) => {
+                    this.refreshSeconds = parseInt(e.target.value);
+                    this.restartAutoRefresh();
+                });
+
+                document.getElementById('autoRefresh').addEventListener('change', (e) => {
+                    this.isAutoRefresh = e.target.checked;
+                    if (this.isAutoRefresh) {
+                        this.startAutoRefresh();
+                    } else {
+                        this.stopAutoRefresh();
+                    }
+                });
+            }
+
+            async loadAgentInfo() {
+                try {
+                    const response = await fetch(`${this.apiBaseUrl}/api/agents/`);
+                    const agents = await response.json();
+                    
+                    this.currentAgent = agents.find(agent => 
+                        agent.computer_name === 'DESKTOP-571FLIK' || 
+                        agent.name === 'DESKTOP-571FLIK'
+                    );
+
+                    if (this.currentAgent) {
+                        const agentHtml = `
+                            <div class="mb-2">
+                                <strong>Name:</strong><br>
+                                <span class="text-primary">${this.currentAgent.name}</span>
+                            </div>
+                            <div class="mb-2">
+                                <strong>Computer:</strong><br>
+                                <span class="text-muted">${this.currentAgent.computer_name}</span>
+                            </div>
+                            <div class="mb-2">
+                                <strong>Status:</strong><br>
+                                <span class="status-${this.currentAgent.is_active ? 'online' : 'offline'}">
+                                    <i class="fas fa-circle me-1"></i>
+                                    ${this.currentAgent.is_active ? 'Online' : 'Offline'}
+                                </span>
+                            </div>
+                            <div class="mb-2">
+                                <strong>Agent ID:</strong><br>
+                                <code class="small">${this.currentAgent.agent_id}</code>
+                            </div>
+                            <div class="mb-2">
+                                <strong>Last Heartbeat:</strong><br>
+                                <span class="small">${this.currentAgent.last_heartbeat ? 
+                                    new Date(this.currentAgent.last_heartbeat).toLocaleString() : 'Never'}</span>
+                            </div>
+                        `;
+                        document.getElementById('agent-info').innerHTML = agentHtml;
+                        document.getElementById('connection-status').innerHTML = `
+                            <span class="status-${this.currentAgent.is_active ? 'online' : 'offline'}">
+                                <i class="fas fa-circle me-1"></i>
+                                ${this.currentAgent.is_active ? 'Connected' : 'Disconnected'}
+                            </span>
+                        `;
+                    } else {
+                        document.getElementById('agent-info').innerHTML = `
+                            <div class="alert alert-warning">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                No agent found
+                            </div>
+                        `;
+                        document.getElementById('connection-status').innerHTML = `
+                            <span class="status-offline">
+                                <i class="fas fa-circle me-1"></i>
+                                No Agent
+                            </span>
+                        `;
+                    }
+                } catch (error) {
+                    document.getElementById('agent-info').innerHTML = `
+                        <div class="alert alert-danger">
+                            <i class="fas fa-times-circle me-2"></i>
+                            Error: ${error.message}
+                        </div>
+                    `;
+                }
+            }
+
+            async loadData() {
+                try {
+                    if (!this.currentAgent) {
+                        document.getElementById('data-stream').innerHTML = `
+                            <div class="text-center text-muted">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                No agent available to load data from.
+                            </div>
+                        `;
+                        return;
+                    }
+
+                    const response = await fetch(`${this.apiBaseUrl}/api/monitoring/data/${this.currentAgent.id}?hours=24`);
+                    const data = await response.json();
+
+                    if (data && data.length > 0) {
+                        this.dataRecords = data;
+                        this.displayData();
+                        this.updateStatistics();
+                    } else {
+                        document.getElementById('data-stream').innerHTML = `
+                            <div class="text-center text-muted">
+                                <i class="fas fa-info-circle me-2"></i>
+                                No monitoring data available. The agent may be starting up or not sending data yet.
+                            </div>
+                        `;
+                    }
+                } catch (error) {
+                    document.getElementById('data-stream').innerHTML = `
+                        <div class="text-center text-danger">
+                            <i class="fas fa-times-circle me-2"></i>
+                            Error loading data: ${error.message}
+                        </div>
+                    `;
+                }
+            }
+
+            displayData() {
+                const dataStream = document.getElementById('data-stream');
+                const maxRecords = 50; // Show only last 50 records
+                const recentRecords = this.dataRecords.slice(0, maxRecords);
+
+                if (recentRecords.length === 0) {
+                    dataStream.innerHTML = `
+                        <div class="text-center text-muted">
+                            <i class="fas fa-info-circle me-2"></i>
+                            No data records to display.
+                        </div>
+                    `;
+                    return;
+                }
+
+                let html = '';
+                recentRecords.forEach((record, index) => {
+                    const timestamp = new Date(record.timestamp).toLocaleString();
+                    const dataType = record.data_type || 'unknown';
+                    const dataPreview = this.getDataPreview(record.data);
+                    
+                    html += `
+                        <div class="auto-refresh p-2 mb-2">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="flex-grow-1">
+                                    <div class="timestamp">${timestamp}</div>
+                                    <div class="data-type">${dataType}</div>
+                                    <div class="mt-1">
+                                        <pre class="mb-0" style="font-size: 11px;">${dataPreview}</pre>
+                                    </div>
+                                </div>
+                                <div class="ms-2">
+                                    <span class="badge bg-secondary">#${this.dataRecords.length - index}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                dataStream.innerHTML = html;
+            }
+
+            getDataPreview(data) {
+                if (!data) return 'No data';
+                
+                try {
+                    if (typeof data === 'string') {
+                        return data.substring(0, 200) + (data.length > 200 ? '...' : '');
+                    }
+                    
+                    const jsonStr = JSON.stringify(data, null, 2);
+                    return jsonStr.substring(0, 300) + (jsonStr.length > 300 ? '...' : '');
+                } catch (error) {
+                    return 'Error parsing data: ' + error.message;
+                }
+            }
+
+            updateStatistics() {
+                document.getElementById('total-records').textContent = this.dataRecords.length;
+                document.getElementById('data-count').textContent = `${this.dataRecords.length} records`;
+                
+                if (this.dataRecords.length > 0) {
+                    const lastRecord = this.dataRecords[0];
+                    const lastUpdate = new Date(lastRecord.timestamp).toLocaleString();
+                    document.getElementById('last-update').textContent = lastUpdate.split(' ')[1]; // Just time
+                    document.getElementById('last-refresh').textContent = lastUpdate.split(' ')[1];
+                }
+            }
+
+            startAutoRefresh() {
+                if (this.refreshInterval) {
+                    clearInterval(this.refreshInterval);
+                }
+                
+                if (this.isAutoRefresh) {
+                    this.refreshInterval = setInterval(() => {
+                        this.loadData();
+                    }, this.refreshSeconds * 1000);
+                }
+            }
+
+            stopAutoRefresh() {
+                if (this.refreshInterval) {
+                    clearInterval(this.refreshInterval);
+                    this.refreshInterval = null;
+                }
+            }
+
+            restartAutoRefresh() {
+                this.stopAutoRefresh();
+                this.startAutoRefresh();
+            }
+        }
+
+        // Global functions
+        function refreshNow() {
+            if (window.liveDataTest) {
+                window.liveDataTest.loadData();
+            }
+        }
+
+        function clearData() {
+            if (window.liveDataTest) {
+                window.liveDataTest.dataRecords = [];
+                window.liveDataTest.displayData();
+                window.liveDataTest.updateStatistics();
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            window.liveDataTest = new LiveAgentDataTest();
+        });
+    </script>
+</body>
+</html>

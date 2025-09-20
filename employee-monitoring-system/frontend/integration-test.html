@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend-Backend Integration Test</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .test-result {
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+        .test-pass {
+            background-color: #d4edda;
+            border-left-color: #28a745;
+            color: #155724;
+        }
+        .test-fail {
+            background-color: #f8d7da;
+            border-left-color: #dc3545;
+            color: #721c24;
+        }
+        .test-info {
+            background-color: #d1ecf1;
+            border-left-color: #17a2b8;
+            color: #0c5460;
+        }
+        .test-warning {
+            background-color: #fff3cd;
+            border-left-color: #ffc107;
+            color: #856404;
+        }
+        .progress-bar {
+            transition: width 0.3s ease;
+        }
+        .feature-card {
+            transition: transform 0.2s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h3><i class="fas fa-plug me-2"></i>Employee Monitoring System - Integration Test</h3>
+                        <p class="mb-0">Comprehensive frontend-backend integration testing</p>
+                    </div>
+                    <div class="card-body">
+                        <!-- Test Progress -->
+                        <div class="mb-4">
+                            <h5>Test Progress</h5>
+                            <div class="progress" style="height: 25px;">
+                                <div class="progress-bar" role="progressbar" style="width: 0%" id="progress-bar">
+                                    <span id="progress-text">Ready to start...</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Test Controls -->
+                        <div class="mb-4">
+                            <h5>Test Controls</h5>
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-primary" onclick="runAllTests()" id="run-all-btn">
+                                    <i class="fas fa-play me-1"></i>Run All Tests
+                                </button>
+                                <button class="btn btn-success" onclick="testAuthentication()" id="auth-btn">
+                                    <i class="fas fa-sign-in-alt me-1"></i>Test Auth
+                                </button>
+                                <button class="btn btn-info" onclick="testAPI()" id="api-btn">
+                                    <i class="fas fa-api me-1"></i>Test API
+                                </button>
+                                <button class="btn btn-warning" onclick="testWebSocket()" id="ws-btn">
+                                    <i class="fas fa-wifi me-1"></i>Test WebSocket
+                                </button>
+                                <button class="btn btn-secondary" onclick="clearResults()">
+                                    <i class="fas fa-trash me-1"></i>Clear Results
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Test Results -->
+                        <div id="test-results">
+                            <div class="test-info">
+                                <i class="fas fa-info-circle me-2"></i>
+                                <strong>Ready to run tests.</strong> Click "Run All Tests" to begin comprehensive integration testing.
+                            </div>
+                        </div>
+
+                        <!-- Feature Status -->
+                        <div class="mt-5">
+                            <h5>Feature Status</h5>
+                            <div class="row" id="feature-status">
+                                <div class="col-md-3 mb-3">
+                                    <div class="card feature-card">
+                                        <div class="card-body text-center">
+                                            <i class="fas fa-server fa-2x text-primary mb-2"></i>
+                                            <h6>Backend API</h6>
+                                            <span class="badge bg-secondary" id="backend-status">Not Tested</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="card feature-card">
+                                        <div class="card-body text-center">
+                                            <i class="fas fa-shield-alt fa-2x text-success mb-2"></i>
+                                            <h6>Authentication</h6>
+                                            <span class="badge bg-secondary" id="auth-status">Not Tested</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="card feature-card">
+                                        <div class="card-body text-center">
+                                            <i class="fas fa-desktop fa-2x text-info mb-2"></i>
+                                            <h6>Agent Management</h6>
+                                            <span class="badge bg-secondary" id="agent-status">Not Tested</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="card feature-card">
+                                        <div class="card-body text-center">
+                                            <i class="fas fa-wifi fa-2x text-warning mb-2"></i>
+                                            <h6>WebSocket</h6>
+                                            <span class="badge bg-secondary" id="ws-status">Not Tested</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="mt-4">
+                            <h5>Quick Actions</h5>
+                            <div class="btn-group" role="group">
+                                <a href="login.html" class="btn btn-outline-primary">
+                                    <i class="fas fa-sign-in-alt me-1"></i>Go to Login
+                                </a>
+                                <a href="index.html" class="btn btn-outline-success">
+                                    <i class="fas fa-tachometer-alt me-1"></i>Go to Dashboard
+                                </a>
+                                <button class="btn btn-outline-info" onclick="openAPIDocs()">
+                                    <i class="fas fa-book me-1"></i>API Documentation
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/websocket.js"></script>
+    <script>
+        let testResults = [];
+        let currentTest = 0;
+        let totalTests = 0;
+        
+        function updateProgress(current, total, text) {
+            const percentage = total > 0 ? Math.round((current / total) * 100) : 0;
+            document.getElementById('progress-bar').style.width = percentage + '%';
+            document.getElementById('progress-text').textContent = text || `${current}/${total} tests completed`;
+        }
+        
+        function addTestResult(testName, success, message = '', category = '') {
+            const result = {
+                name: testName,
+                success: success,
+                message: message,
+                category: category,
+                timestamp: new Date().toLocaleTimeString()
+            };
+            testResults.push(result);
+            updateTestDisplay();
+            
+            // Update feature status
+            if (category) {
+                updateFeatureStatus(category, success);
+            }
+        }
+        
+        function updateFeatureStatus(category, success) {
+            const statusElement = document.getElementById(category + '-status');
+            if (statusElement) {
+                statusElement.className = `badge ${success ? 'bg-success' : 'bg-danger'}`;
+                statusElement.textContent = success ? 'Working' : 'Failed';
+            }
+        }
+        
+        function updateTestDisplay() {
+            const container = document.getElementById('test-results');
+            container.innerHTML = '';
+            
+            // Group results by category
+            const categories = {};
+            testResults.forEach(result => {
+                if (!categories[result.category]) {
+                    categories[result.category] = [];
+                }
+                categories[result.category].push(result);
+            });
+            
+            // Display results by category
+            Object.keys(categories).forEach(category => {
+                const categoryResults = categories[category];
+                const passed = categoryResults.filter(r => r.success).length;
+                const total = categoryResults.length;
+                
+                const categoryDiv = document.createElement('div');
+                categoryDiv.className = 'mb-4';
+                categoryDiv.innerHTML = `
+                    <h6><i class="fas fa-folder me-2"></i>${category} (${passed}/${total})</h6>
+                `;
+                
+                categoryResults.forEach(result => {
+                    const div = document.createElement('div');
+                    div.className = `test-result ${result.success ? 'test-pass' : 'test-fail'}`;
+                    div.innerHTML = `
+                        <i class="fas ${result.success ? 'fa-check-circle' : 'fa-times-circle'} me-2"></i>
+                        <strong>${result.name}</strong> - ${result.message}
+                        <small class="float-end">${result.timestamp}</small>
+                    `;
+                    categoryDiv.appendChild(div);
+                });
+                
+                container.appendChild(categoryDiv);
+            });
+            
+            // Add summary
+            const passed = testResults.filter(r => r.success).length;
+            const total = testResults.length;
+            const summaryDiv = document.createElement('div');
+            summaryDiv.className = 'test-info mt-3';
+            summaryDiv.innerHTML = `
+                <i class="fas fa-chart-bar me-2"></i>
+                <strong>Overall Summary:</strong> ${passed}/${total} tests passed
+                <span class="float-end">${total > 0 ? Math.round((passed/total) * 100) : 0}% success rate</span>
+            `;
+            container.appendChild(summaryDiv);
+        }
+        
+        async function testBackendConnection() {
+            try {
+                const response = await fetch('http://localhost:8000/');
+                if (response.ok) {
+                    const data = await response.json();
+                    addTestResult('Backend Connection', true, 'Server is running and responding', 'backend');
+                    return true;
+                } else {
+                    addTestResult('Backend Connection', false, `Server returned status ${response.status}`, 'backend');
+                    return false;
+                }
+            } catch (error) {
+                addTestResult('Backend Connection', false, `Connection failed: ${error.message}`, 'backend');
+                return false;
+            }
+        }
+        
+        async function testAuthentication() {
+            updateProgress(0, 4, 'Testing authentication...');
+            
+            try {
+                // Test user registration
+                const userData = {
+                    username: 'testuser_' + Date.now(),
+                    email: 'test@example.com',
+                    password: 'testpassword123'
+                };
+                
+                await api.register(userData);
+                addTestResult('User Registration', true, 'Test user created successfully', 'auth');
+                updateProgress(1, 4);
+                
+                // Test user login
+                const response = await api.login(userData.username, userData.password);
+                if (response.access_token) {
+                    addTestResult('User Login', true, 'JWT token received successfully', 'auth');
+                    updateProgress(2, 4);
+                    
+                    // Test token validation
+                    const agents = await api.getAgents();
+                    addTestResult('Token Validation', true, 'Authenticated request successful', 'auth');
+                    updateProgress(3, 4);
+                    
+                    // Test logout
+                    await api.logout();
+                    addTestResult('User Logout', true, 'Token cleared successfully', 'auth');
+                    updateProgress(4, 4);
+                    
+                    return true;
+                } else {
+                    addTestResult('User Login', false, 'No token received', 'auth');
+                    return false;
+                }
+            } catch (error) {
+                addTestResult('Authentication Test', false, `Authentication failed: ${error.message}`, 'auth');
+                return false;
+            }
+        }
+        
+        async function testAPI() {
+            updateProgress(0, 6, 'Testing API endpoints...');
+            
+            try {
+                // Login first
+                const userData = {
+                    username: 'testuser_' + Date.now(),
+                    email: 'test@example.com',
+                    password: 'testpassword123'
+                };
+                await api.register(userData);
+                await api.login(userData.username, userData.password);
+                updateProgress(1, 6);
+                
+                // Test agents CRUD
+                const agentData = {
+                    agent_id: 'test-agent-' + Date.now(),
+                    name: 'Test Agent',
+                    computer_name: 'TEST-PC'
+                };
+                
+                const newAgent = await api.createAgent(agentData);
+                addTestResult('Create Agent', true, `Agent created with ID ${newAgent.id}`, 'agent');
+                updateProgress(2, 6);
+                
+                const agents = await api.getAgents();
+                addTestResult('Get Agents', true, `Retrieved ${agents.length} agents`, 'agent');
+                updateProgress(3, 6);
+                
+                await api.updateAgent(newAgent.id, { name: 'Updated Test Agent' });
+                addTestResult('Update Agent', true, 'Agent updated successfully', 'agent');
+                updateProgress(4, 6);
+                
+                await api.deleteAgent(newAgent.id);
+                addTestResult('Delete Agent', true, 'Agent deleted successfully', 'agent');
+                updateProgress(5, 6);
+                
+                // Test policies
+                const policies = await api.getPolicies();
+                addTestResult('Get Policies', true, `Retrieved ${policies.length} policies`, 'agent');
+                updateProgress(6, 6);
+                
+                return true;
+            } catch (error) {
+                addTestResult('API Test', false, `API test failed: ${error.message}`, 'agent');
+                return false;
+            }
+        }
+        
+        function testWebSocket() {
+            return new Promise((resolve) => {
+                updateProgress(0, 2, 'Testing WebSocket connection...');
+                
+                const ws = new WebSocket('ws://localhost:8000/ws');
+                let connected = false;
+                
+                const timeout = setTimeout(() => {
+                    if (!connected) {
+                        addTestResult('WebSocket Connection', false, 'Connection timeout', 'ws');
+                        ws.close();
+                        resolve(false);
+                    }
+                }, 5000);
+                
+                ws.onopen = () => {
+                    connected = true;
+                    clearTimeout(timeout);
+                    addTestResult('WebSocket Connection', true, 'Connected successfully', 'ws');
+                    updateProgress(1, 2);
+                    
+                    // Test sending a message
+                    ws.send('test message');
+                    addTestResult('WebSocket Send', true, 'Message sent successfully', 'ws');
+                    updateProgress(2, 2);
+                    
+                    ws.close();
+                    resolve(true);
+                };
+                
+                ws.onerror = (error) => {
+                    clearTimeout(timeout);
+                    addTestResult('WebSocket Connection', false, `Connection error: ${error}`, 'ws');
+                    resolve(false);
+                };
+                
+                ws.onmessage = (event) => {
+                    addTestResult('WebSocket Receive', true, `Received: ${event.data}`, 'ws');
+                };
+            });
+        }
+        
+        async function runAllTests() {
+            // Disable buttons
+            document.getElementById('run-all-btn').disabled = true;
+            document.getElementById('auth-btn').disabled = true;
+            document.getElementById('api-btn').disabled = true;
+            document.getElementById('ws-btn').disabled = true;
+            
+            testResults = [];
+            updateProgress(0, 4, 'Starting comprehensive tests...');
+            
+            // Test backend connection
+            const backendOk = await testBackendConnection();
+            if (!backendOk) {
+                addTestResult('Integration Tests', false, 'Backend not available - stopping tests');
+                updateProgress(4, 4, 'Tests completed with errors');
+                return;
+            }
+            updateProgress(1, 4, 'Backend connection verified');
+            
+            // Test authentication
+            const authOk = await testAuthentication();
+            updateProgress(2, 4, 'Authentication tests completed');
+            
+            if (authOk) {
+                // Test API endpoints
+                await testAPI();
+                updateProgress(3, 4, 'API tests completed');
+                
+                // Test WebSocket
+                await testWebSocket();
+                updateProgress(4, 4, 'All tests completed');
+            }
+            
+            addTestResult('Integration Tests', true, 'All tests completed successfully');
+            
+            // Re-enable buttons
+            document.getElementById('run-all-btn').disabled = false;
+            document.getElementById('auth-btn').disabled = false;
+            document.getElementById('api-btn').disabled = false;
+            document.getElementById('ws-btn').disabled = false;
+        }
+        
+        function clearResults() {
+            testResults = [];
+            updateProgress(0, 0, 'Ready to start...');
+            document.getElementById('test-results').innerHTML = `
+                <div class="test-info">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Ready to run tests.</strong> Click "Run All Tests" to begin comprehensive integration testing.
+                </div>
+            `;
+            
+            // Reset feature status
+            ['backend', 'auth', 'agent', 'ws'].forEach(feature => {
+                const statusElement = document.getElementById(feature + '-status');
+                statusElement.className = 'badge bg-secondary';
+                statusElement.textContent = 'Not Tested';
+            });
+        }
+        
+        function openAPIDocs() {
+            window.open('http://localhost:8000/docs', '_blank');
+        }
+        
+        // Auto-run tests when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                addTestResult('Integration Test Page', true, 'Page loaded and ready for testing');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

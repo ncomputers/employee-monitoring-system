@@ -1,31 +1,67 @@
-using EmployeeMonitoringAgent.Services;
-using EmployeeMonitoringAgent.Configuration;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using System.Security.Principal;
 
-var builder = Host.CreateApplicationBuilder(args);
+namespace EmployeeMonitoringAgent;
 
-// Configure Windows Service
-builder.Services.AddWindowsService(options =>
+public class Program
 {
-    options.ServiceName = "EmployeeMonitoringAgent";
-});
+    public static void Main(string[] args)
+    {
+        // Check for admin privileges
+        if (!IsRunningAsAdministrator())
+        {
+            Console.WriteLine("This application requires administrator privileges.");
+            Console.WriteLine("Please run as administrator.");
+            Console.WriteLine("Press any key to exit...");
+            Console.ReadKey();
+            return;
+        }
 
-// Add services
-builder.Services.AddSingleton<IConfigurationService, ConfigurationService>();
-builder.Services.AddSingleton<IMonitoringService, MonitoringService>();
-builder.Services.AddSingleton<IWebSocketService, WebSocketService>();
-builder.Services.AddSingleton<IAgentService, AgentService>();
+        var builder = Host.CreateDefaultBuilder(args);
 
-// Add hosted service
-builder.Services.AddHostedService<Worker>();
+        // Configure Windows Service
+        builder.UseWindowsService(options =>
+        {
+            options.ServiceName = "EmployeeMonitoringAgent";
+        });
 
-// Configure logging
-builder.Services.AddLogging(logging =>
-{
-    logging.AddEventLog();
-    logging.AddConsole();
-});
+        // Configure services
+        builder.ConfigureServices((context, services) =>
+        {
+            // Add HTTP client
+            services.AddSingleton<HttpClient>();
+            
+            // Add logging
+            services.AddLogging(logging =>
+            {
+                logging.AddEventLog();
+                logging.AddConsole();
+                logging.SetMinimumLevel(LogLevel.Information);
+            });
 
-var host = builder.Build();
+            // Add hosted service
+            services.AddHostedService<Worker>();
+        });
 
-// Run the service
-host.Run();
+        var host = builder.Build();
+
+        // Run the service
+        host.Run();
+    }
+
+    private static bool IsRunningAsAdministrator()
+    {
+        try
+        {
+            var identity = WindowsIdentity.GetCurrent();
+            var principal = new WindowsPrincipal(identity);
+            return principal.IsInRole(WindowsBuiltInRole.Administrator);
+        }
+        catch
+        {
+            return false;
+        }
+    }
+}

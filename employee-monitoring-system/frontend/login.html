@@ -157,18 +157,9 @@
             }
         });
 
-        // Check for remembered token
+        // Authentication removed for development - redirect to dashboard
         document.addEventListener('DOMContentLoaded', function() {
-            const rememberedToken = localStorage.getItem('remember_token');
-            if (rememberedToken) {
-                api.token = rememberedToken;
-                // Try to validate token by making a test request
-                api.request('/api/agents').then(() => {
-                    window.location.href = 'index.html';
-                }).catch(() => {
-                    localStorage.removeItem('remember_token');
-                });
-            }
+            window.location.href = 'index.html';
         });
     </script>
 </body>

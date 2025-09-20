@@ -1,0 +1,144 @@
+{
+  "timestamp": "2025-09-19T17:37:22.705386",
+  "total_tests": 12,
+  "passed_tests": 2,
+  "failed_tests": 10,
+  "results": [
+    {
+      "method": "GET",
+      "endpoint": "/health",
+      "expected_status": 200,
+      "result": {
+        "success": true,
+        "status_code": 200,
+        "data": {
+          "status": "healthy"
+        },
+        "error": null
+      }
+    },
+    {
+      "method": "GET",
+      "endpoint": "/",
+      "expected_status": 200,
+      "result": {
+        "success": true,
+        "status_code": 200,
+        "data": {
+          "message": "Employee Monitoring System API"
+        },
+        "error": null
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/auth/register",
+      "expected_status": 200,
+      "result": {
+        "success": false,
+        "status_code": null,
+        "data": null,
+        "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=10)"
+      }
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/agents/",
+      "expected_status": 200,
+      "result": {
+        "success": false,
+        "status_code": null,
+        "data": null,
+        "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=10)"
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/agents/",
+      "expected_status": 200,
+      "result": {
+        "success": false,
+        "status_code": null,
+        "data": null,
+        "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=10)"
+      }
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/agents/templates",
+      "expected_status": 200,
+      "result": {
+        "success": false,
+        "status_code": null,
+        "data": null,
+        "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=10)"
+      }
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/agents/download/config",
+      "expected_status": 200,
+      "result": {
+        "success": false,
+        "status_code": null,
+        "data": null,
+        "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=10)"
+      }
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/policies/",
+      "expected_status": 200,
+      "result": {
+        "success": false,
+        "status_code": null,
+        "data": null,
+        "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=10)"
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/policies/",
+      "expected_status": 200,
+      "result": {
+        "success": false,
+        "status_code": null,
+        "data": null,
+        "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=10)"
+      }
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/policies/templates/",
+      "expected_status": 200,
+      "result": {
+        "success": false,
+        "status_code": null,
+        "data": null,
+        "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=10)"
+      }
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/monitoring/data/1",
+      "expected_status": 200,
+      "result": {
+        "success": false,
+        "status_code": null,
+        "data": null,
+        "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=10)"
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/monitoring/data",
+      "expected_status": 200,
+      "result": {
+        "success": false,
+        "status_code": null,
+        "data": null,
+        "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=10)"
+      }
+    }
+  ]
+}

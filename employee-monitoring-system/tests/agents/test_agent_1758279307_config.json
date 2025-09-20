@@ -1,0 +1,17 @@
+{
+  "agent_id": "test_agent_1758279307",
+  "server_url": "ws://localhost:8001/ws",
+  "api_url": "http://localhost:8000/api",
+  "monitoring_interval": 30,
+  "heartbeat_interval": 60,
+  "enabled_features": [
+    "screenshots",
+    "applications",
+    "websites",
+    "keystrokes"
+  ],
+  "screenshot_interval": 300,
+  "keystroke_logging": true,
+  "application_monitoring": true,
+  "website_monitoring": true
+}

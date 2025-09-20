@@ -1,0 +1,12 @@
+{
+  "agent_id": "test-dotnet8-agent",
+  "server_url": "http://localhost:8000",
+  "api_url": "http://localhost:8000",
+  "monitoring_interval": 30,
+  "heartbeat_interval": 60,
+  "enabled_features": [],
+  "screenshot_interval": 300,
+  "keystroke_logging": false,
+  "application_monitoring": true,
+  "website_monitoring": true
+}

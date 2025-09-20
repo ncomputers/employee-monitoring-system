@@ -1,0 +1,156 @@
+{
+  "timestamp": "2025-09-19T17:40:43.757026",
+  "total_tests": 21,
+  "passed_tests": 5,
+  "failed_tests": 16,
+  "results": [
+    {
+      "name": "Health Check",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=5)",
+      "details": null,
+      "timestamp": "2025-09-19T17:40:50.793534"
+    },
+    {
+      "name": "Root Endpoint",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=5)",
+      "details": null,
+      "timestamp": "2025-09-19T17:40:57.884570"
+    },
+    {
+      "name": "Health Check",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=5)",
+      "details": null,
+      "timestamp": "2025-09-19T17:41:04.983935"
+    },
+    {
+      "name": "Get Agents",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=10)",
+      "details": null,
+      "timestamp": "2025-09-19T17:41:17.024558"
+    },
+    {
+      "name": "Create Agent",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=10)",
+      "details": null,
+      "timestamp": "2025-09-19T17:41:29.093682"
+    },
+    {
+      "name": "Agent Templates",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=5)",
+      "details": null,
+      "timestamp": "2025-09-19T17:41:36.127591"
+    },
+    {
+      "name": "Download Config",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=5)",
+      "details": null,
+      "timestamp": "2025-09-19T17:41:43.172136"
+    },
+    {
+      "name": "Get Policies",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=10)",
+      "details": null,
+      "timestamp": "2025-09-19T17:41:55.189969"
+    },
+    {
+      "name": "Create Policy",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=10)",
+      "details": null,
+      "timestamp": "2025-09-19T17:42:07.267156"
+    },
+    {
+      "name": "Policy Templates",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=5)",
+      "details": null,
+      "timestamp": "2025-09-19T17:42:14.327711"
+    },
+    {
+      "name": "Get Monitoring Data",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=5)",
+      "details": null,
+      "timestamp": "2025-09-19T17:42:21.390042"
+    },
+    {
+      "name": "Create Monitoring Data",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=5)",
+      "details": null,
+      "timestamp": "2025-09-19T17:42:28.453679"
+    },
+    {
+      "name": "File Exists: comprehensive_dashboard.html",
+      "success": true,
+      "error": null,
+      "details": null,
+      "timestamp": "2025-09-19T17:42:28.454664"
+    },
+    {
+      "name": "File Exists: test_apis.py",
+      "success": true,
+      "error": null,
+      "details": null,
+      "timestamp": "2025-09-19T17:42:28.454967"
+    },
+    {
+      "name": "File Exists: dashboard_test_suite.py",
+      "success": true,
+      "error": null,
+      "details": null,
+      "timestamp": "2025-09-19T17:42:28.455228"
+    },
+    {
+      "name": "File Exists: start_server.py",
+      "success": true,
+      "error": null,
+      "details": null,
+      "timestamp": "2025-09-19T17:42:28.455490"
+    },
+    {
+      "name": "File Exists: COMPREHENSIVE_DASHBOARD_GUIDE.md",
+      "success": true,
+      "error": null,
+      "details": null,
+      "timestamp": "2025-09-19T17:42:28.455835"
+    },
+    {
+      "name": "Dashboard HTTP Access",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=5)",
+      "details": null,
+      "timestamp": "2025-09-19T17:42:35.533200"
+    },
+    {
+      "name": "WebSocket Endpoint Available",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=5)",
+      "details": null,
+      "timestamp": "2025-09-19T17:42:42.596107"
+    },
+    {
+      "name": "Invalid Endpoint Handling",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=5)",
+      "details": null,
+      "timestamp": "2025-09-19T17:42:49.661376"
+    },
+    {
+      "name": "Invalid Agent ID Handling",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=5)",
+      "details": null,
+      "timestamp": "2025-09-19T17:42:56.715312"
+    }
+  ],
+  "summary": {}
+}

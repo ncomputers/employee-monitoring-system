@@ -1,10 +1,15 @@
-from pydantic import BaseSettings
+from pydantic_settings import BaseSettings
+from pydantic import ConfigDict
 from typing import Optional
 import os
 
 class Settings(BaseSettings):
     # Database
     database_url: str = "sqlite:///./monitoring.db"
+    
+    # Development Mode
+    development_mode: bool = False
+    disable_auth: bool = False
     
     # JWT
     secret_key: str = "your-secret-key-change-in-production"
@@ -22,7 +27,6 @@ class Settings(BaseSettings):
     agent_heartbeat_interval: int = 30  # seconds
     agent_data_sync_interval: int = 60  # seconds
     
-    class Config:
-        env_file = ".env"
+    model_config = ConfigDict(env_file=".env")
 
 settings = Settings()

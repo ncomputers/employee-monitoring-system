@@ -1,0 +1,26 @@
+EMPLOYEE MONITORING AGENT LICENSE AGREEMENT
+
+Copyright (c) 2024 Employee Monitoring System
+
+This software is provided for monitoring employee computer activity in accordance with applicable laws and company policies.
+
+IMPORTANT: This software is designed for legitimate business purposes only. Users must ensure compliance with all applicable privacy laws, including but not limited to:
+
+- Employee Privacy Rights
+- Data Protection Regulations (GDPR, CCPA, etc.)
+- Local Labor Laws
+- Company Policies and Procedures
+
+By installing this software, you agree to:
+
+1. Use this software only for legitimate business monitoring purposes
+2. Comply with all applicable privacy and labor laws
+3. Obtain proper consent from employees before monitoring
+4. Implement appropriate data protection measures
+5. Use collected data only for authorized business purposes
+
+The software provider is not responsible for any misuse of this software or violations of applicable laws.
+
+For questions about this license or the software, please contact your system administrator.
+
+END OF LICENSE AGREEMENT

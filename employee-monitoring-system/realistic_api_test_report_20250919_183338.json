@@ -1,0 +1,506 @@
+{
+  "test_timestamp": "2025-09-19T18:33:38.833657",
+  "summary": {
+    "total_tests": 8,
+    "successful_tests": 7,
+    "failed_tests": 1,
+    "success_rate": 0.875,
+    "working_endpoints": 7,
+    "missing_endpoints": 0,
+    "error_endpoints": 1
+  },
+  "discovered_agents": [
+    {
+      "agent_id": "AGENT_LAPTOP002_20240101_1235",
+      "name": "Laptop-002",
+      "computer_name": "LAPTOP-002",
+      "ip_address": "192.168.1.101",
+      "mac_address": "00:1B:44:11:3A:B8",
+      "os_version": "Windows 11 Pro",
+      "version": null,
+      "capabilities": null,
+      "id": 2,
+      "is_active": true,
+      "last_heartbeat": null,
+      "policy_id": 2,
+      "group_id": 4,
+      "created_at": "2025-09-19T09:37:35",
+      "updated_at": null
+    },
+    {
+      "agent_id": "AGENT_DESKTOP003_20240101_1236",
+      "name": "Desktop-003",
+      "computer_name": "DESKTOP-003",
+      "ip_address": "192.168.1.102",
+      "mac_address": "00:1B:44:11:3A:B9",
+      "os_version": "Windows 10 Pro",
+      "version": null,
+      "capabilities": null,
+      "id": 3,
+      "is_active": true,
+      "last_heartbeat": null,
+      "policy_id": 1,
+      "group_id": 1,
+      "created_at": "2025-09-19T09:37:35",
+      "updated_at": null
+    },
+    {
+      "agent_id": "AGENT_DEV001_20240101_1237",
+      "name": "Dev-Machine-001",
+      "computer_name": "DEV-MACHINE-001",
+      "ip_address": "192.168.1.103",
+      "mac_address": "00:1B:44:11:3A:BA",
+      "os_version": "Windows 11 Pro",
+      "version": null,
+      "capabilities": null,
+      "id": 4,
+      "is_active": true,
+      "last_heartbeat": null,
+      "policy_id": 4,
+      "group_id": 3,
+      "created_at": "2025-09-19T09:37:35",
+      "updated_at": null
+    },
+    {
+      "agent_id": "AGENT_MGR001_20240101_1238",
+      "name": "Manager-Laptop",
+      "computer_name": "MGR-LAPTOP-001",
+      "ip_address": "192.168.1.104",
+      "mac_address": "00:1B:44:11:3A:BB",
+      "os_version": "Windows 11 Pro",
+      "version": null,
+      "capabilities": null,
+      "id": 5,
+      "is_active": true,
+      "last_heartbeat": null,
+      "policy_id": 3,
+      "group_id": 2,
+      "created_at": "2025-09-19T09:37:35",
+      "updated_at": null
+    },
+    {
+      "agent_id": "AGENT_OFFLINE001_20240101_1239",
+      "name": "Offline-Desktop",
+      "computer_name": "OFFLINE-DESKTOP",
+      "ip_address": "192.168.1.105",
+      "mac_address": "00:1B:44:11:3A:BC",
+      "os_version": "Windows 10 Pro",
+      "version": null,
+      "capabilities": null,
+      "id": 6,
+      "is_active": false,
+      "last_heartbeat": null,
+      "policy_id": 1,
+      "group_id": 1,
+      "created_at": "2025-09-19T09:37:35",
+      "updated_at": null
+    },
+    {
+      "agent_id": "AGENT_DESKTOP-571FLIK_638938751962783961",
+      "name": "DESKTOP-571FLIK",
+      "computer_name": "DESKTOP-571FLIK",
+      "ip_address": "192.168.1.192",
+      "mac_address": null,
+      "os_version": "Microsoft Windows NT 10.0.19045.0",
+      "version": "1.0.0",
+      "capabilities": null,
+      "id": 7,
+      "is_active": true,
+      "last_heartbeat": "2025-09-19T10:39:58.469179",
+      "policy_id": null,
+      "group_id": null,
+      "created_at": "2025-09-19T10:39:58",
+      "updated_at": null
+    },
+    {
+      "agent_id": "AGENT_DESKTOP-571FLIK_638938759625234069",
+      "name": "DESKTOP-571FLIK",
+      "computer_name": "DESKTOP-571FLIK",
+      "ip_address": "192.168.1.192",
+      "mac_address": null,
+      "os_version": "Microsoft Windows NT 10.0.19045.0",
+      "version": "1.0.0",
+      "capabilities": null,
+      "id": 8,
+      "is_active": true,
+      "last_heartbeat": "2025-09-19T10:52:44.686508",
+      "policy_id": null,
+      "group_id": null,
+      "created_at": "2025-09-19T10:52:44",
+      "updated_at": null
+    },
+    {
+      "agent_id": "AGENT_DESKTOP-571FLIK_638938761161979172",
+      "name": "DESKTOP-571FLIK",
+      "computer_name": "DESKTOP-571FLIK",
+      "ip_address": "192.168.1.192",
+      "mac_address": null,
+      "os_version": "Microsoft Windows NT 10.0.19045.0",
+      "version": "1.0.0",
+      "capabilities": null,
+      "id": 9,
+      "is_active": true,
+      "last_heartbeat": "2025-09-19T11:21:17.940816",
+      "policy_id": null,
+      "group_id": null,
+      "created_at": "2025-09-19T10:55:18",
+      "updated_at": "2025-09-19T11:21:17"
+    },
+    {
+      "agent_id": "TEST_AGENT",
+      "name": "Test Agent",
+      "computer_name": "TEST-PC",
+      "ip_address": "192.168.1.100",
+      "mac_address": null,
+      "os_version": "Windows 10",
+      "version": "1.0.0",
+      "capabilities": null,
+      "id": 10,
+      "is_active": true,
+      "last_heartbeat": "2025-09-19T11:44:40.173490",
+      "policy_id": null,
+      "group_id": null,
+      "created_at": "2025-09-19T11:44:40",
+      "updated_at": null
+    }
+  ],
+  "real_agent_id": 2,
+  "working_endpoints": [
+    "health_check",
+    "root_endpoint",
+    "agents_list",
+    "agent_policy",
+    "policy_status",
+    "policy_creation",
+    "websocket_connection"
+  ],
+  "missing_endpoints": [],
+  "error_endpoints": [
+    "performance"
+  ],
+  "test_results": {
+    "health_check": {
+      "status_code": 200,
+      "headers": {
+        "date": "Fri, 19 Sep 2025 13:03:35 GMT",
+        "server": "uvicorn",
+        "content-length": "20",
+        "content-type": "application/json"
+      },
+      "data": {
+        "status": "healthy"
+      },
+      "success": true,
+      "url": "http://localhost:8000/health",
+      "error": null
+    },
+    "root_endpoint": {
+      "status_code": 200,
+      "headers": {
+        "date": "Fri, 19 Sep 2025 13:03:35 GMT",
+        "server": "uvicorn",
+        "content-length": "44",
+        "content-type": "application/json"
+      },
+      "data": {
+        "message": "Employee Monitoring System API"
+      },
+      "success": true,
+      "url": "http://localhost:8000/",
+      "error": null
+    },
+    "agents_list": {
+      "status_code": 200,
+      "headers": {
+        "date": "Fri, 19 Sep 2025 13:03:35 GMT",
+        "server": "uvicorn",
+        "content-length": "3344",
+        "content-type": "application/json"
+      },
+      "data": [
+        {
+          "agent_id": "AGENT_LAPTOP002_20240101_1235",
+          "name": "Laptop-002",
+          "computer_name": "LAPTOP-002",
+          "ip_address": "192.168.1.101",
+          "mac_address": "00:1B:44:11:3A:B8",
+          "os_version": "Windows 11 Pro",
+          "version": null,
+          "capabilities": null,
+          "id": 2,
+          "is_active": true,
+          "last_heartbeat": null,
+          "policy_id": 2,
+          "group_id": 4,
+          "created_at": "2025-09-19T09:37:35",
+          "updated_at": null
+        },
+        {
+          "agent_id": "AGENT_DESKTOP003_20240101_1236",
+          "name": "Desktop-003",
+          "computer_name": "DESKTOP-003",
+          "ip_address": "192.168.1.102",
+          "mac_address": "00:1B:44:11:3A:B9",
+          "os_version": "Windows 10 Pro",
+          "version": null,
+          "capabilities": null,
+          "id": 3,
+          "is_active": true,
+          "last_heartbeat": null,
+          "policy_id": 1,
+          "group_id": 1,
+          "created_at": "2025-09-19T09:37:35",
+          "updated_at": null
+        },
+        {
+          "agent_id": "AGENT_DEV001_20240101_1237",
+          "name": "Dev-Machine-001",
+          "computer_name": "DEV-MACHINE-001",
+          "ip_address": "192.168.1.103",
+          "mac_address": "00:1B:44:11:3A:BA",
+          "os_version": "Windows 11 Pro",
+          "version": null,
+          "capabilities": null,
+          "id": 4,
+          "is_active": true,
+          "last_heartbeat": null,
+          "policy_id": 4,
+          "group_id": 3,
+          "created_at": "2025-09-19T09:37:35",
+          "updated_at": null
+        },
+        {
+          "agent_id": "AGENT_MGR001_20240101_1238",
+          "name": "Manager-Laptop",
+          "computer_name": "MGR-LAPTOP-001",
+          "ip_address": "192.168.1.104",
+          "mac_address": "00:1B:44:11:3A:BB",
+          "os_version": "Windows 11 Pro",
+          "version": null,
+          "capabilities": null,
+          "id": 5,
+          "is_active": true,
+          "last_heartbeat": null,
+          "policy_id": 3,
+          "group_id": 2,
+          "created_at": "2025-09-19T09:37:35",
+          "updated_at": null
+        },
+        {
+          "agent_id": "AGENT_OFFLINE001_20240101_1239",
+          "name": "Offline-Desktop",
+          "computer_name": "OFFLINE-DESKTOP",
+          "ip_address": "192.168.1.105",
+          "mac_address": "00:1B:44:11:3A:BC",
+          "os_version": "Windows 10 Pro",
+          "version": null,
+          "capabilities": null,
+          "id": 6,
+          "is_active": false,
+          "last_heartbeat": null,
+          "policy_id": 1,
+          "group_id": 1,
+          "created_at": "2025-09-19T09:37:35",
+          "updated_at": null
+        },
+        {
+          "agent_id": "AGENT_DESKTOP-571FLIK_638938751962783961",
+          "name": "DESKTOP-571FLIK",
+          "computer_name": "DESKTOP-571FLIK",
+          "ip_address": "192.168.1.192",
+          "mac_address": null,
+          "os_version": "Microsoft Windows NT 10.0.19045.0",
+          "version": "1.0.0",
+          "capabilities": null,
+          "id": 7,
+          "is_active": true,
+          "last_heartbeat": "2025-09-19T10:39:58.469179",
+          "policy_id": null,
+          "group_id": null,
+          "created_at": "2025-09-19T10:39:58",
+          "updated_at": null
+        },
+        {
+          "agent_id": "AGENT_DESKTOP-571FLIK_638938759625234069",
+          "name": "DESKTOP-571FLIK",
+          "computer_name": "DESKTOP-571FLIK",
+          "ip_address": "192.168.1.192",
+          "mac_address": null,
+          "os_version": "Microsoft Windows NT 10.0.19045.0",
+          "version": "1.0.0",
+          "capabilities": null,
+          "id": 8,
+          "is_active": true,
+          "last_heartbeat": "2025-09-19T10:52:44.686508",
+          "policy_id": null,
+          "group_id": null,
+          "created_at": "2025-09-19T10:52:44",
+          "updated_at": null
+        },
+        {
+          "agent_id": "AGENT_DESKTOP-571FLIK_638938761161979172",
+          "name": "DESKTOP-571FLIK",
+          "computer_name": "DESKTOP-571FLIK",
+          "ip_address": "192.168.1.192",
+          "mac_address": null,
+          "os_version": "Microsoft Windows NT 10.0.19045.0",
+          "version": "1.0.0",
+          "capabilities": null,
+          "id": 9,
+          "is_active": true,
+          "last_heartbeat": "2025-09-19T11:21:17.940816",
+          "policy_id": null,
+          "group_id": null,
+          "created_at": "2025-09-19T10:55:18",
+          "updated_at": "2025-09-19T11:21:17"
+        },
+        {
+          "agent_id": "TEST_AGENT",
+          "name": "Test Agent",
+          "computer_name": "TEST-PC",
+          "ip_address": "192.168.1.100",
+          "mac_address": null,
+          "os_version": "Windows 10",
+          "version": "1.0.0",
+          "capabilities": null,
+          "id": 10,
+          "is_active": true,
+          "last_heartbeat": "2025-09-19T11:44:40.173490",
+          "policy_id": null,
+          "group_id": null,
+          "created_at": "2025-09-19T11:44:40",
+          "updated_at": null
+        }
+      ],
+      "success": true,
+      "url": "http://localhost:8000/api/agents/",
+      "error": null
+    },
+    "agent_policy": {
+      "status_code": 200,
+      "headers": {
+        "date": "Fri, 19 Sep 2025 13:03:35 GMT",
+        "server": "uvicorn",
+        "content-length": "183",
+        "content-type": "application/json"
+      },
+      "data": {
+        "agent_id": 2,
+        "agent_name": "Laptop-002",
+        "policy_id": 2,
+        "policy_name": "Strict Policy",
+        "compliance_status": "compliant",
+        "compliance_score": 100.0,
+        "last_check": "2025-09-19T12:56:30.902102"
+      },
+      "success": true,
+      "url": "http://localhost:8000/api/agents/2/policy",
+      "error": null
+    },
+    "policy_status": {
+      "status_code": 200,
+      "headers": {
+        "date": "Fri, 19 Sep 2025 13:03:35 GMT",
+        "server": "uvicorn",
+        "content-length": "232",
+        "content-type": "application/json"
+      },
+      "data": {
+        "compliance_score": 100.0,
+        "violations_count": 0,
+        "status": "compliant",
+        "notes": null,
+        "id": 1,
+        "agent_id": 2,
+        "policy_id": 2,
+        "last_check": "2025-09-19T12:56:30.902102",
+        "last_violation": null,
+        "created_at": "2025-09-19T12:56:30",
+        "updated_at": null
+      },
+      "success": true,
+      "url": "http://localhost:8000/api/agents/2/policy-status",
+      "error": null
+    },
+    "policy_creation": {
+      "status_code": 200,
+      "headers": {
+        "date": "Fri, 19 Sep 2025 13:03:35 GMT",
+        "server": "uvicorn",
+        "content-length": "538",
+        "content-type": "application/json"
+      },
+      "data": {
+        "name": "Test Policy 20250919_183335",
+        "description": "Test policy for API testing",
+        "monitoring_level": "standard",
+        "screenshot_interval": 300,
+        "data_retention_days": 30,
+        "track_applications": true,
+        "track_websites": true,
+        "track_keystrokes": false,
+        "track_screenshots": false,
+        "track_file_access": false,
+        "allowed_applications": [],
+        "blocked_applications": [],
+        "allowed_websites": [],
+        "blocked_websites": [],
+        "work_hours_start": "09:00",
+        "work_hours_end": "17:00",
+        "work_days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "id": 18,
+        "is_active": true,
+        "created_at": "2025-09-19T13:03:35",
+        "updated_at": null
+      },
+      "success": true,
+      "url": "http://localhost:8000/api/policies/",
+      "error": null
+    },
+    "websocket_connection": {
+      "success": true,
+      "messages_received": 0
+    },
+    "performance": {
+      "Health check": {
+        "response_time": 0.0017333030700683594,
+        "success": true,
+        "status_code": 200
+      },
+      "Root endpoint": {
+        "response_time": 0.0030558109283447266,
+        "success": true,
+        "status_code": 200
+      },
+      "Agents list": {
+        "response_time": 0.003646373748779297,
+        "success": true,
+        "status_code": 200
+      },
+      "Agent policy": {
+        "response_time": 0.004174232482910156,
+        "success": true,
+        "status_code": 200
+      },
+      "Policy status": {
+        "response_time": 0.00435185432434082,
+        "success": true,
+        "status_code": 200
+      }
+    }
+  },
+  "recommendations": [],
+  "implementation_status": {
+    "core_system": "Working",
+    "policy_system": "Working",
+    "monitoring_system": "Partially Implemented",
+    "dashboard_system": "Working",
+    "websocket_system": "Working"
+  }
+}

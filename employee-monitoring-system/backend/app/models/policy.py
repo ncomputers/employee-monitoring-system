@@ -39,3 +39,6 @@ class Policy(Base):
     # Relationships
     agents = relationship("Agent", back_populates="policy")
     agent_groups = relationship("AgentGroup", back_populates="policy")
+    policy_violations = relationship("PolicyViolation", back_populates="policy")
+    policy_history = relationship("PolicyHistory", back_populates="policy")
+    policy_compliance = relationship("PolicyCompliance", back_populates="policy")
